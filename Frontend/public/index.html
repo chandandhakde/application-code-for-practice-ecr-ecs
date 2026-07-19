@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cloud DevSecOps Project</title>
+
+</head>
+
+<body>
+
+<h1>Cloud DevSecOps Demo</h1>
+
+<p>This application is running on Amazon ECS.</p>
+
+<button onclick="checkBackend()">
+Check Backend
+</button>
+
+<pre id="output"></pre>
+
+<script>
+
+async function checkBackend(){
+
+    const response = await fetch("/enhance");
+
+    const data = await response.json();
+
+    document.getElementById("output").innerHTML =
+        JSON.stringify(data,null,4);
+
+}
+
+</script>
+
+</body>
+
+</html>
